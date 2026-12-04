@@ -19,6 +19,10 @@ DEVICE = torch.device(
     "cuda" if torch.cuda.is_available() else "cpu"
 )
 
+# Seed to ensure reproducibility
+torch.manual_seed(42)
+torch.cuda.manual_seed(42)
+
 print(f"Using device: {DEVICE}")
 
 # =========================
