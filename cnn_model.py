@@ -216,14 +216,16 @@ for epoch in range(NUM_EPOCHS):
     if val_acc > best_acc:
         best_acc = val_acc
 
+        os.makedirs("models", exist_ok=True)
+        save_path = os.path.join("models", "best_resnet50_plantvillage.pth")
+
         torch.save(
             {
                 "model_state_dict": model.state_dict(),
                 "class_names": full_dataset.classes
             },
-            "best_resnet50_plantvillage.pth"
+            save_path
         )
-
         print("Saved best model")
 
 print(f"Best Validation Accuracy: {best_acc:.4f}")
