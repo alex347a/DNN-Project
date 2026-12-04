@@ -1,3 +1,4 @@
+from datetime import datetime
 import os
 import copy
 import torch
@@ -215,7 +216,8 @@ for epoch in range(NUM_EPOCHS):
         best_acc = val_acc
 
         os.makedirs("models", exist_ok=True)
-        save_path = os.path.join("models", "best_resnet50_plantvillage.pth")
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        save_path = os.path.join("models", f"resnet50_plantvillage_{timestamp}.pth")
 
         torch.save(
             {
